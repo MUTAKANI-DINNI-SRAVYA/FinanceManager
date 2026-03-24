@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<header>
+    <h1>User Profile Settings</h1>
+</header>
+
+<div class="card" style="max-width: 600px; margin: 2rem auto;">
+    <h3 style="margin-bottom: 2rem;">Edit Personal Details</h3>
+    <form action="/profile/edit" method="POST">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" value="<%= user.name %>" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address (Read-only)</label>
+            <input type="email" id="email" name="email" value="<%= user.email %>" style="background: rgba(255, 255, 255, 0.05); color: var(--text-muted); cursor: not-allowed;" readonly>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+                <label for="currency">Preferred Currency</label>
+                <select id="currency" name="currency">
+                    <option value="$" <%= user.currency === '$' ? 'selected' : '' %>>USD ($)</option>
+                    <option value="€" <%= user.currency === '€' ? 'selected' : '' %>>EUR (€)</option>
+                    <option value="£" <%= user.currency === '£' ? 'selected' : '' %>>GBP (£)</option>
+                    <option value="₹" <%= user.currency === '₹' ? 'selected' : '' %>>INR (₹)</option>
+                    <option value="¥" <%= user.currency === '¥' ? 'selected' : '' %>>JPY (¥)</option>
+                    <option value="CAD$" <%= user.currency === 'CAD$' ? 'selected' : '' %>>CAD (CAD$)</option>
+                </select>
+            </div>
+            <div class="form-group" style="display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem;">
+                <label for="darkMode" style="margin-bottom: 0;">Dark Mode Toggle</label>
+                <input type="checkbox" id="darkMode" name="darkMode" <%= user.darkMode ? 'checked' : '' %> style="width: 20px; height: 20px; cursor: pointer;">
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; margin-top: 2rem;">Save Changes</button>
+    </form>
+    
+    <div style="margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+        <h4 style="color: var(--danger);">Danger Zone</h4>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0.5rem 0 1.5rem 0;">Permanently delete your account and all financial data.</p>
+        <button class="btn btn-danger" onclick="alert('Account deletion not yet available in this version.')" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Delete Account</button>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+
+<div style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; max-width: 900px; margin: 0 auto; padding: 40px;">
+    <h1 style="font-size: 3.8rem; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 1.5rem; color: var(--navy);">
+        Master Your Finances
+    </h1>
+    <p style="font-size: 1.25rem; color: var(--slate); margin-bottom: 3.5rem; line-height: 1.8; max-width: 600px;">
+        Take complete control of your wealth with our minimalist, elite tracking dashboard.
+    </p>
+    <div style="display: flex; gap: 1.5rem; justify-content: center;">
+        <a href="/register" class="btn btn-primary" style="padding: 1.25rem 2.5rem; font-size: 1rem;">Get Started</a>
+        <a href="/login" class="btn btn-outline" style="padding: 1.25rem 2.5rem; font-size: 1rem;">Login to Dashboard</a>
+    </div>
+
+    <div class="stats-grid" style="margin-top: 100px; width: 100%;">
+        <div class="card stat-card" style="padding: 2.5rem;">
+            <h3>Secure Vault</h3>
+            <p style="font-size: 0.9rem; color: var(--slate); margin-top: 1rem;">Military-grade encryption for your personal data.</p>
+        </div>
+        <div class="card stat-card" style="padding: 2.5rem;">
+            <h3>Real-time Sync</h3>
+            <p style="font-size: 0.9rem; color: var(--slate); margin-top: 1rem;">Always up-to-date across all your devices.</p>
+        </div>
+        <div class="card stat-card" style="padding: 2.5rem;">
+            <h3>Elite Analysis</h3>
+            <p style="font-size: 0.9rem; color: var(--slate); margin-top: 1rem;">Identify spending patterns with precision.</p>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

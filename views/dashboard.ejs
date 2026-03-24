@@ -1,0 +1,151 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+    <h1>Asset Snapshot</h1>
+    <p>Consolidated summary of your monthly financial vitality</p>
+</div>
+
+<div class="stats-grid">
+    <div class="card stat-card" style="border-top: 4px solid var(--success);">
+        <h3>Total Income</h3>
+        <div class="value"><%= user.currency %><%= totals.income.toLocaleString() %></div>
+        <p style="color: var(--success); font-size: 0.9rem;"><i class="fa-solid fa-arrow-trend-up"></i> For this month</p>
+    </div>
+    <div class="card stat-card" style="border-top: 4px solid var(--danger);">
+        <h3>Total Expenses</h3>
+        <div class="value"><%= user.currency %><%= totals.expenses.toLocaleString() %></div>
+        <p style="color: var(--danger); font-size: 0.9rem;"><i class="fa-solid fa-arrow-trend-down"></i> For this month</p>
+    </div>
+    <div class="card stat-card" style="border-top: 4px solid var(--primary);">
+        <h3>Current Balance</h3>
+        <div class="value"><%= user.currency %><%= totals.balance.toLocaleString() %></div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Remaining overall</p>
+    </div>
+    <div class="card stat-card" style="border-top: 4px solid var(--accent);">
+        <h3>Total Savings</h3>
+        <div class="value"><%= user.currency %><%= totals.savings.toLocaleString() %></div>
+        <p style="color: var(--accent); font-size: 0.9rem;"><i class="fa-solid fa-piggy-bank"></i> Month potential</p>
+    </div>
+</div>
+
+<div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); margin-top: 2rem;">
+    <!-- Spending Chart -->
+    <div class="card" style="padding: 2.5rem;">
+        <h3 style="font-size: 0.85rem; letter-spacing: 2px; color: var(--accent); text-transform: uppercase;">Expenditure Allocation</h3>
+        <div style="margin-top: 3rem; position: relative; height: 350px;">
+            <canvas id="spendingChart"></canvas>
+        </div>
+        <div style="margin-top: 1rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+            Visualization of expense categories
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="card" style="padding: 2.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h3 style="margin: 0; font-size: 0.85rem; letter-spacing: 2px; color: var(--accent); text-transform: uppercase;">Recent Cash Flow</h3>
+            <a href="/transactions" class="btn btn-outline" style="padding: 0.5rem 1.25rem; font-size: 0.75rem;">View Assets</a>
+        </div>
+        <div class="table-container dashboard-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th style="text-align: right;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (recentTransactions.length > 0) { %>
+                        <% recentTransactions.forEach(t => { %>
+                            <tr>
+                                <td><%= new Date(t.dateObj).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) %></td>
+                                <td style="font-weight: 600;"><%= t.category %></td>
+                                <td>
+                                    <span class="badge badge-<%= t.type %>">
+                                        <%= t.type %>
+                                    </span>
+                                </td>
+                                <td style="color: var(--text-muted); font-size: 0.9rem;"><%= t.description %></td>
+                                <td style="text-align: right; font-weight: 800; color: <%= t.type === 'income' ? 'var(--success)' : 'var(--danger)' %>">
+                                    <%= t.type === 'income' ? '+' : '-' %><%= user.currency %><%= t.amount.toLocaleString() %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                                No transactions found this month. <br>
+                                <a href="/transactions/add" style="color: var(--primary); margin-top: 1rem; display: inline-block;">Add your first transaction</a>
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="margin-top: 2rem;">
+    <h3>Budget Progress</h3>
+    <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-top: 1.5rem;">
+        <% if (budgets.length > 0) { %>
+            <% budgets.slice(0, 3).forEach(b => { %>
+                <div style="padding: 1rem; background: rgba(255, 255, 255, 0.02); border-radius: 0.5rem; border: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="font-weight: 600;"><%= b.category %></span>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;"><%= user.currency %><%= b.amount %> limit</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: <%= Math.min(Math.round(((totals.expenses / b.amount) * 100)), 100) %>%"></div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div style="grid-column: 1 / -1; text-align: center; padding: 1.5rem; color: var(--text-muted);">
+                No budgets set. <a href="/budgets" style="color: var(--primary);">Set a budget</a>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<script>
+    // Injected from controller
+    const chartData = <%- chartData %>;
+    const categories = Object.keys(chartData);
+    const amounts = Object.values(chartData);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const ctx = document.getElementById('spendingChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: categories,
+                datasets: [{
+                    data: amounts,
+                    backgroundColor: [
+                        '#1A2238', '#94A3B8', '#475569', '#10b981', 
+                        '#ef4444', '#64748B', '#0F172A', '#334155'
+                    ],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 2,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#94a3b8', font: { family: 'Outfit', size: 12 } }
+                    }
+                },
+                cutout: '75%'
+            }
+        });
+    });
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,304 @@
+/* 
+ * 🏛️ FINANCE CORE - Elite Professional Ledger
+ * Aesthetic: Warm Ivory, Midnight Navy, and Professional Slate
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Brand Palette (Pure & Airy) */
+    --navy: #141B2D;      /* Deep midnight navy */
+    --accent: #94A3B8;    /* Muted Slate silver */
+    --bone: #FAF9F6;      /* Pearl/Alabaster Bone background */
+    --pure: #FFFFFF;      /* Clean solid white */
+    --slate: #64748B;     /* Softer text slate */
+    --border: #F1F5F9;    /* Light clinical border */
+    
+    /* Global Spacing - More Air */
+    --page-padding: 12vw;
+    --radius: 20px;
+    --shadow: 0 10px 40px -10px rgba(20, 27, 45, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bone);
+    color: var(--navy);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* 1. Header Navigation - Airy & Premium */
+.top-nav {
+    background: var(--navy);
+    padding: 1.75rem var(--page-padding);
+    color: var(--pure);
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--accent);
+}
+
+.main-links {
+    display: flex;
+    gap: 3.5rem;
+}
+
+.main-links a {
+    color: var(--pure);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.main-links a:hover, .main-links a.active {
+    color: var(--accent);
+    opacity: 1;
+}
+
+.logout-link {
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: #FF5E5E;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+}
+
+/* 2. Sub-Nav Category Pills */
+.category-pills {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    padding: 3rem 0;
+}
+
+.pill {
+    padding: 0.75rem 2.25rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--slate);
+    cursor: pointer;
+    border: 1px solid #E6DDD1;
+    background: var(--pure);
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+}
+
+.pill.active {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--pure);
+    box-shadow: 0 10px 20px rgba(20, 27, 45, 0.1);
+}
+
+/* 3. Main Content - Expansive & Tidy */
+.main-content {
+    padding: 0 var(--page-padding) 8rem var(--page-padding);
+    max-width: 1800px;
+    margin: 0 auto;
+    animation: fadeIn 0.8s ease;
+}
+
+.page-header {
+    margin: 2rem 0 4rem 0;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--navy);
+}
+
+.page-header p {
+    color: var(--slate);
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+}
+
+/* 4. Cards - Solid & Elegant */
+.card {
+    background: var(--pure);
+    border-radius: var(--radius);
+    padding: 4rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 3.5rem;
+    border: 1px solid var(--border);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 3.5rem;
+    margin-bottom: 4rem;
+}
+
+.stat-card {
+    text-align: left;
+    padding: 3.5rem;
+}
+
+.stat-card h3 {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card .value {
+    font-size: 3rem;
+    font-weight: 600;
+    color: var(--navy);
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -1px;
+}
+
+/* 5. Modern Buttons */
+.btn-primary {
+    background: var(--navy);
+    color: var(--pure);
+    border-radius: 8px;
+    padding: 1.25rem 3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(20, 27, 45, 0.15);
+}
+
+/* 6. Form Styling - Neat & Spaced */
+.form-group {
+    margin-bottom: 2.5rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.85rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--navy);
+}
+
+input, select, textarea {
+    width: 100%;
+    background: var(--pure);
+    border: 1px solid #E6DDD1;
+    padding: 1.1rem 1.4rem;
+    border-radius: 8px;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 4px rgba(20, 27, 45, 0.05);
+}
+
+/* 7. Clean Table Rhythm */
+.table-container {
+    overflow-x: auto;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Ensure content doesn't squash too much */
+}
+
+th {
+    padding: 1.5rem;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--slate);
+    border-bottom: 2px solid var(--border);
+}
+
+td {
+    padding: 1.5rem;
+    border-bottom: 1px solid #FAF9F6;
+    color: var(--navy);
+    font-size: 0.95rem;
+}
+
+/* Dashboard Density Overrides */
+.dashboard-table th, .dashboard-table td {
+    padding: 1.15rem 1rem;
+}
+
+/* 7. Auth Pages - Proportional Centering */
+.auth-page {
+    background: var(--bone);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    background: var(--pure);
+    border-radius: var(--radius);
+    padding: 5rem;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.06);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1200px) {
+    :root { --page-padding: 6vw; }
+}
+
+@media (max-width: 900px) {
+    .main-links { display: none; }
+}

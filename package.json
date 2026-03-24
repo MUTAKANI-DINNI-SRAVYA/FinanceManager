@@ -1,0 +1,39 @@
+{
+  "name": "finance-manager-app",
+  "version": "1.0.0",
+  "description": "Production-ready Full-stack Finance Manager App",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": [
+    "finance",
+    "tracker",
+    "budget",
+    "node",
+    "express",
+    "ejs",
+    "firebase",
+    "firestore"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.2",
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.9",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "firebase": "^10.10.0",
+    "firebase-admin": "^12.1.0",
+    "luxon": "^3.4.4",
+    "method-override": "^3.0.0",
+    "connect-flash": "^0.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

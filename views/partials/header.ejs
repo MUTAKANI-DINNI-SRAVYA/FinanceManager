@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="<%= !user ? 'auth-body' : '' %>">
+<% if (user) { %>
+    <div class="app-container">
+        <header class="top-nav">
+            <div class="nav-container">
+                <div class="logo">
+                     <i class="fa-solid fa-vault"></i> <span>VAULT CORE</span>
+                </div>
+                <nav class="main-links">
+                    <a href="/dashboard" class="<%= title.includes('Dashboard') ? 'active' : '' %>">DASHBOARD</a>
+                    <a href="/transactions" class="<%= title.includes('Transactions') ? 'active' : '' %>">TRANSACTIONS</a>
+                    <a href="/budgets" class="<%= title.includes('Budgets') ? 'active' : '' %>">BUDGETS</a>
+                    <a href="/goals" class="<%= title.includes('Goals') ? 'active' : '' %>">SAVINGS</a>
+                    <a href="/profile" class="<%= title.includes('Profile') ? 'active' : '' %>">PROFILE</a>
+                </nav>
+                <div class="auth-links">
+                    <form action="/logout" method="post" style="display: inline;">
+                        <button type="submit" class="logout-link">LOGOUT</button>
+                    </form>
+                </div>
+            </div>
+        </header>
+
+        <div class="category-pills">
+            <div class="pill active">ALL</div>
+            <div class="pill">INCOME</div>
+            <div class="pill">EXPENSES</div>
+        </div>
+
+        <main class="main-content">
+<% } %>
+
+<div class="container">
+    <% if (success && success.length > 0) { %>
+        <div class="alert alert-success animate__animated animate__fadeInDown">
+            <i class="fa-solid fa-circle-check"></i> <%= success %>
+        </div>
+    <% } %>
+    <% if (error && error.length > 0) { %>
+        <div class="alert alert-error animate__animated animate__fadeInDown">
+            <i class="fa-solid fa-circle-exclamation"></i> <%= error %>
+        </div>
+    <% } %>

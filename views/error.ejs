@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<div style="text-align: center; max-width: 800px; margin: 15vw auto;">
+    <h1 style="font-size: 6rem; color: var(--danger); margin: 0; line-height: 1;"><i class="fa-solid fa-triangle-exclamation"></i></h1>
+    <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Server Error</h2>
+    <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 3rem;">
+        An unexpected error occurred while processing your request. Please try again later.
+    </p>
+    <% if (error) { %>
+        <details style="text-align: left; background: rgba(255, 255, 255, 0.05); padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 3rem; font-size: 0.9rem; font-family: monospace;">
+            <summary style="cursor: pointer; font-weight: 700;">Show Technical Details</summary>
+            <pre style="margin-top: 1rem;"><%= error %></pre>
+        </details>
+    <% } %>
+    <a href="/" class="btn btn-primary" style="padding: 1rem 2rem;">Return to Homepage</a>
+</div>
+
+<%- include('partials/footer') %>
